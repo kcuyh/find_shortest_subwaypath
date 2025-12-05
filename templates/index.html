@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>지하철 최단 경로 검색</title>
+</head>
+<body>
+    <h1>지하철 최단 경로 검색</h1>
+    <div style="display:flex; align-items:flex-end; gap:20px; margin-bottom:15px;">
+
+        <!-- 출발역 -->
+        <div>
+            <label for="start" style="font-weight:bold;">출발역</label><br>
+            <input id="start" placeholder="출발역 입력"
+                   style="width:200px; padding:5px;">
+        </div>
+
+        <!-- 도착역 -->
+        <div>
+            <label for="end" style="font-weight:bold;">도착역</label><br>
+            <input id="end" placeholder="도착역 입력"
+                   style="width:200px; padding:5px;">
+        </div>
+
+        <!-- 검색 버튼 -->
+        <button onclick="findRoute()" style="height:32px; padding:6px 12px;">검색</button>
+    </div>
+
+    <h2>결과</h2>
+    <div id="result"></div>
+
+<script>
+async function findRoute() {
+    const start = document.getElementById("start").value;
+    const end = document.getElementById("end").value;
+
+    const res = await fetch(`/route?start=${start}&end=${end}`);
+    const data = await res.json();
+
+    document.getElementById("result").innerHTML =
+        `최단 거리: ${data.distance}<br>경로: ${data.path.join(" → ")}`;
+}
+</script>
+
+<!-- 아래에 이미지 넣기 -->
+<img src="/static/subway.jpg"
+     style="width:100%; height:auto; margin-top:20px;">
+</body>
+</html>
